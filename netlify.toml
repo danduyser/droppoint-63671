@@ -1,5 +1,9 @@
 [build]
-  publish = "."
+  command = "mkdir -p public && cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png public/"
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
 
 [[headers]]
   for = "/sw.js"
