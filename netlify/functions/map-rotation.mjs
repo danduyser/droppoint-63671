@@ -6,8 +6,8 @@ function slot(x){if(!x)return null;const name=typeof x.map==='string'?x.map:x.ma
 function rotation(x){const current=slot(x?.current),next=slot(x?.next);return current?{current,next}:null}
 function active(x,now){return x&&x.current.start<=now+5&&x.current.end>now?x:null}
 function failure(error,upstreamStatus){const result={error,...(Number.isInteger(upstreamStatus)?{upstreamStatus}:{})};console.warn('map-rotation:',error,upstreamStatus??'');return result}
-async function load(key){let r;try{r=await fetch(base+'?version=2',{headers:{Authorization:key,Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(8000)});}catch(e){return failure(e?.name==='TimeoutError'?'UPSTREAM_TIMEOUT':'UPSTREAM_NETWORK_ERROR')}
-if(!r.ok)return failure(r.status===403||r.status===401?'UPSTREAM_AUTH_REJECTED':r.status===429?'UPSTREAM_RATE_LIMITED':'UPSTREAM_HTTP_ERROR',r.status);
+async function load(key){let r;try{const url=new URL(base);url.searchParams.set('auth',key);url.searchParams.set('version','2');r=await fetch(url,{headers:{'User-Agent':'DropPoint/0.3.2 (Simple Man Studios; apex-droppoint.netlify.app)','Accept':'*/*'},redirect:'error',signal:AbortSignal.timeout(8000)});}catch(e){return failure(e?.name==='TimeoutError'?'UPSTREAM_TIMEOUT':'UPSTREAM_NETWORK_ERROR')}
+if(!r.ok)return failure(r.status===403||r.status===401?'UPSTREAM_AUTH_REJECTED':r.status===429?'UPSTREAM_RATE_LIMITED':r.status===406?'UPSTREAM_REQUEST_NOT_ACCEPTED':'UPSTREAM_HTTP_ERROR',r.status);
 let payload;try{payload=await r.json()}catch{return failure('UPSTREAM_INVALID_JSON',r.status)}
 if(!payload||typeof payload!=='object')return failure('INVALID_ROTATION',r.status);
 const j=payload.data&&typeof payload.data==='object'?payload.data:payload;
