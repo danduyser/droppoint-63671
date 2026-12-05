@@ -1,7 +1,5 @@
-# DropPoint v0.3
-Mobile-first unofficial Apex companion. Open index.html directly for a local demo, or serve the entire folder over HTTPS to install it as a PWA (e.g. Netlify Drop). No build command or secrets required. Settings are stored in localStorage on the device/browser; they do not sync across devices. Hosted version caches its app shell for offline use.
+# DropPoint v0.3.3
+Mobile-first unofficial Apex companion. The hosted app automatically selects the active map using Apex Legends Status; manual selection is available when the API is unavailable. Legend and POI preferences are stored locally. Composition recommendations use a partially validated patch-informed ledger and curated heuristics, not live meta rankings.
 
-Data: qualitative balance ledger v0.2 dated December 4, 2026; selected updates through November 25. The roster and current fields are embedded in index.html. Composition weights and links are manually curated, not live statistical rankings; full numeric and upgrade reconciliation is incomplete. POIs are starter lists. No live map rotation, API keys, or automatic patch update pipeline is included.
-
-## GitHub → Netlify
-Create a GitHub repository and commit these files at its root. In Netlify, import that repository, select the main production branch, leave the build command blank, and use `.` as the publish directory. The included netlify.toml sets the publish directory. Pushes to the production branch will trigger new deployments once continuous deployment is linked. The app does not require environment variables yet.
+## Deployment
+GitHub main deploys to Netlify. The build configuration copies static assets to public/ and bundles the map-rotation function separately. Set APEX_API_KEY as a secret with Functions scope in the production context and redeploy. No credentials belong in source control.
